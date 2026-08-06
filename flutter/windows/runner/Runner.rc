@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Purslane Tech Pte. Ltd." "\0"
-            VALUE "FileDescription", "RustDesk Remote Desktop" "\0"
+            VALUE "CompanyName", "IT Rapido" "\0"
+            VALUE "FileDescription", "IT Rapido Quick Help" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "rustdesk" "\0"
-            VALUE "LegalCopyright", "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved." "\0"
-            VALUE "OriginalFilename", "rustdesk.exe" "\0"
-            VALUE "ProductName", "RustDesk" "\0"
+            VALUE "InternalName", "it-rapido-quick-help" "\0"
+            VALUE "LegalCopyright", "Copyright © 2026 IT Rapido. RustDesk is AGPL-3.0 software." "\0"
+            VALUE "OriginalFilename", "it-rapido-quick-help.exe" "\0"
+            VALUE "ProductName", "IT Rapido Quick Help" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

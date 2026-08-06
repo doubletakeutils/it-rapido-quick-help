@@ -15,7 +15,12 @@ src/version.rs
 cert.pfx
 *.bak
 *png
+!flutter/assets/icon.png
+!flutter/assets/logo.png
+!flutter/assets/logo_dark.png
 *svg
+!flutter/assets/logo.svg
+!flutter/assets/logo_dark.svg
 *jpg
 sciter.dll
 **pdb

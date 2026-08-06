@@ -226,13 +226,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                       ],
                     ),
                   ),
-                  Flexible(
-                    child: GestureDetector(
-                      onDoubleTap: () {
-                        Clipboard.setData(
-                            ClipboardData(text: model.serverId.text));
-                        showToast(translate("Copied"));
-                      },
+                  Row(children: [
+                    Expanded(
                       child: TextFormField(
                         controller: model.serverId,
                         readOnly: true,
@@ -240,12 +235,19 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.only(top: 10, bottom: 10),
                         ),
-                        style: TextStyle(
-                          fontSize: 22,
-                        ),
+                        style: TextStyle(fontSize: 22),
                       ).workaroundFreezeLinuxMint(),
                     ),
-                  )
+                    IconButton(
+                      tooltip: translate('Copy'),
+                      icon: const Icon(Icons.copy_outlined, size: 19),
+                      onPressed: () {
+                        Clipboard.setData(
+                            ClipboardData(text: model.serverId.text));
+                        showToast(translate('Copied'));
+                      },
+                    ),
+                  ])
                 ],
               ),
             ),
@@ -343,6 +345,16 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                         ),
                       ),
                       if (showOneTime)
+                        IconButton(
+                          tooltip: translate('Copy'),
+                          icon: const Icon(Icons.copy_outlined, size: 18),
+                          onPressed: () {
+                            Clipboard.setData(
+                                ClipboardData(text: model.serverPasswd.text));
+                            showToast(translate('Copied'));
+                          },
+                        ),
+                      if (showOneTime)
                         AnimatedRotationWidget(
                           onPressed: () => bind.mainUpdateTemporaryPassword(),
                           child: Tooltip(
@@ -359,7 +371,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           ),
                           onHover: (value) => refreshHover.value = value,
                         ).marginOnly(right: 8, top: 4),
-                      if (!bind.isDisableSettings())
+                      if (!bind.isIncomingOnly() && !bind.isDisableSettings())
                         InkWell(
                           child: Tooltip(
                             message: translate('Change Password'),
@@ -390,6 +402,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   buildTip(BuildContext context) {
     final isOutgoingOnly = bind.isOutgoingOnly();
+    final isIncomingOnly = bind.isIncomingOnly();
     return Padding(
       padding:
           const EdgeInsets.only(left: 20.0, right: 16, top: 16.0, bottom: 5),
@@ -403,7 +416,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    translate("Your Desktop"),
+                    isIncomingOnly
+                        ? 'Remote support is ready'
+                        : translate("Your Desktop"),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
@@ -412,7 +427,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           SizedBox(
             height: 10.0,
           ),
-          if (!isOutgoingOnly)
+          if (isIncomingOnly)
+            Text(
+              'Call IT Rapido at 226-486-2711 and provide the ID and one-time password below. Close this app to end access.',
+              overflow: TextOverflow.clip,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          if (!isOutgoingOnly && !isIncomingOnly)
             Text(
               translate("desk_tip"),
               overflow: TextOverflow.clip,

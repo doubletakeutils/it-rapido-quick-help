@@ -2081,6 +2081,7 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    apply_it_rapido_quick_help_defaults();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2099,6 +2100,77 @@ pub fn load_custom_client() {
             return;
         };
         read_custom_client(&data.trim());
+    }
+}
+
+fn apply_it_rapido_quick_help_defaults() {
+    if let Ok(mut app_name) = config::APP_NAME.write() {
+        *app_name = "IT Rapido Quick Help".to_owned();
+    }
+
+    if let Ok(mut hard_settings) = config::HARD_SETTINGS.write() {
+        for (key, value) in [
+            ("conn-type", "incoming"),
+            ("disable-ab", "Y"),
+            ("disable-account", "Y"),
+            ("disable-installation", "Y"),
+        ] {
+            hard_settings.insert(key.to_owned(), value.to_owned());
+        }
+    }
+
+    if let Ok(mut settings) = config::OVERWRITE_SETTINGS.write() {
+        for (key, value) in [
+            ("access-mode", "full"),
+            ("approve-mode", "password"),
+            ("verification-method", "use-temporary-password"),
+            ("temporary-password-length", "8"),
+            ("allow-only-conn-window-open", "Y"),
+            ("allow-remote-config-modification", "N"),
+            ("enable-keyboard", "Y"),
+            ("enable-clipboard", "Y"),
+            ("enable-file-transfer", "Y"),
+            ("enable-audio", "Y"),
+            ("enable-camera", "N"),
+            ("enable-terminal", "N"),
+            ("enable-tunnel", "N"),
+            ("enable-remote-restart", "N"),
+            ("enable-remote-printer", "N"),
+            ("enable-record-session", "N"),
+            ("enable-block-input", "N"),
+            ("enable-privacy-mode", "N"),
+            ("allow-auto-update", "N"),
+        ] {
+            settings.insert(key.to_owned(), value.to_owned());
+        }
+    }
+
+    if let Ok(mut local_settings) = config::OVERWRITE_LOCAL_SETTINGS.write() {
+        for (key, value) in [
+            ("enable-check-update", "N"),
+            ("disable-group-panel", "Y"),
+            ("disable-discovery-panel", "Y"),
+            ("pre-elevate-service", "N"),
+        ] {
+            local_settings.insert(key.to_owned(), value.to_owned());
+        }
+    }
+
+    if let Ok(mut builtin_settings) = config::BUILTIN_SETTINGS.write() {
+        for (key, value) in [
+            ("disable-change-permanent-password", "Y"),
+            ("disable-change-id", "Y"),
+            ("hide-network-settings", "Y"),
+            ("hide-server-settings", "Y"),
+            ("hide-proxy-settings", "Y"),
+            ("hide-websocket-settings", "Y"),
+            ("hide-remote-printer-settings", "Y"),
+            ("hide-stop-service", "Y"),
+            ("hide-help-cards", "Y"),
+            ("hide-tray", "Y"),
+        ] {
+            builtin_settings.insert(key.to_owned(), value.to_owned());
+        }
     }
 }
 
