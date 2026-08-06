@@ -3806,13 +3806,13 @@ class _LogoState extends State<_Logo> {
       builder: (BuildContext context, AsyncSnapshot<String?> snapshot) {
         final asset = snapshot.data;
         if (asset != null) {
-          final image = Image.asset(
-            asset,
-            fit: BoxFit.contain,
-            errorBuilder: (ctx, error, stackTrace) {
-              return Container();
-            },
-          );
+          final image = asset.endsWith('.svg')
+              ? SvgPicture.asset(asset, fit: BoxFit.contain)
+              : Image.asset(
+                  asset,
+                  fit: BoxFit.contain,
+                  errorBuilder: (ctx, error, stackTrace) => Container(),
+                );
           return Container(
             constraints: BoxConstraints(maxWidth: 300, maxHeight: 60),
             child: image,

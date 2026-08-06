@@ -1,4 +1,7 @@
 <p align="center">
+  <strong>IT Rapido Quick Help</strong><br>
+  A receive-only, portable Windows support client based on RustDesk 1.4.9.<br>
+  Download and support instructions: <a href="https://itrapido.xyz/help/">itrapido.xyz/help</a><br><br>
   <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
   <a href="#raw-steps-to-build">Build</a> •
   <a href="#how-to-build-with-docker">Docker</a> •

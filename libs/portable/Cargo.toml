@@ -1,8 +1,8 @@
 [package]
 name = "rustdesk-portable-packer"
-version = "1.4.9"
+version = "1.0.0"
 edition = "2021"
-description = "RustDesk Remote Desktop"
+description = "IT Rapido Quick Help"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -26,10 +26,11 @@ windows = { version = "0.61", features = [
 native-windows-gui = {version = "1.0", default-features = false, features = ["animation-timer", "image-decoder"]}
 
 [package.metadata.winres]
-LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
-ProductName = "RustDesk"
-OriginalFilename = "rustdesk.exe"
-FileDescription = "RustDesk Remote Desktop"
+CompanyName = "IT Rapido"
+LegalCopyright = "Copyright © 2026 IT Rapido. RustDesk is AGPL-3.0 software."
+ProductName = "IT Rapido Quick Help"
+OriginalFilename = "IT-Rapido-Quick-Help-1.0.0.exe"
+FileDescription = "IT Rapido Quick Help"
 #ProductVersion = ""
 
 [target.'cfg(target_os="windows")'.build-dependencies]
