@@ -2437,7 +2437,7 @@ class _AboutState extends State<_About> {
                 height: 8.0,
               ),
               SelectionArea(
-                  child: Text('${translate('Version')}: 1.0.1 (RustDesk $version)')
+                  child: Text('${translate('Version')}: 1.0.2 (RustDesk $version)')
                       .marginSymmetric(vertical: 4.0)),
               SelectionArea(
                   child: Text('${translate('Build Date')}: $buildDate')

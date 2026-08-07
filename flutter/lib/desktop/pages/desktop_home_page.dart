@@ -428,10 +428,30 @@ class _DesktopHomePageState extends State<DesktopHomePage>
             height: 10.0,
           ),
           if (isIncomingOnly)
-            Text(
-              'Call IT Rapido at 226-486-2711 and provide the ID and one-time password below. Close this app to end access.',
-              overflow: TextOverflow.clip,
-              style: Theme.of(context).textTheme.bodySmall,
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'Visit ',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                InkWell(
+                  onTap: () async => await launchUrl(
+                    Uri.parse('https://itrapido.xyz/help/'),
+                  ),
+                  child: Text(
+                    'https://itrapido.xyz/help/',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                          decoration: TextDecoration.underline,
+                        ),
+                  ),
+                ),
+                Text(
+                  ' and provide the ID and one-time password below. Close this app to end access.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
             ),
           if (!isOutgoingOnly && !isIncomingOnly)
             Text(

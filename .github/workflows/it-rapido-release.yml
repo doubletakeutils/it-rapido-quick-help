@@ -15,7 +15,7 @@ env:
   LLVM_VERSION: "15.0.6"
   VCPKG_COMMIT_ID: "120deac3062162151622ca4860575a33844ba10b"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
-  RELEASE_VERSION: "1.0.1"
+  RELEASE_VERSION: "1.0.2"
 
 jobs:
   generate-bridge:
@@ -200,6 +200,6 @@ jobs:
           body: |
             Unsigned pilot release of IT Rapido Quick Help for Windows 10/11 x64.
 
-            Download the EXE, run it without installing, then call IT Rapido at 226-486-2711 and provide the displayed ID and one-time password.
+            Download the EXE, run it without installing, then visit https://itrapido.xyz/help/ and provide the displayed ID and one-time password to IT Rapido.
 
             This is modified AGPL-3.0 software based on RustDesk 1.4.9. The corresponding source is this release tag.
