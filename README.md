@@ -1,8 +1,10 @@
 <p align="center">
+  <img src="flutter/assets/logo.png" alt="IT Rapido logo" width="420"><br><br>
   <strong>IT Rapido Quick Help</strong><br>
   A receive-only, portable Windows support client based on RustDesk 1.4.9.<br>
-  Download and support instructions: <a href="https://itrapido.xyz/help/">itrapido.xyz/help</a><br><br>
-  <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
+  Download and support instructions: <a href="https://itrapido.xyz/help/">itrapido.xyz/help</a><br>
+  <a href="LICENCE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-0a8f37"></a>
+  <a href="https://github.com/doubletakeutils/it-rapido-quick-help/releases"><img alt="Windows x64 releases" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-071826"></a><br><br>
   <a href="#raw-steps-to-build">Build</a> •
   <a href="#how-to-build-with-docker">Docker</a> •
   <a href="#file-structure">Structure</a> •
@@ -10,6 +12,20 @@
   [<a href="docs/README-UA.md">Українська</a>] | [<a href="docs/README-CS.md">česky</a>] | [<a href="docs/README-ZH.md">中文</a>] | [<a href="docs/README-HU.md">Magyar</a>] | [<a href="docs/README-ES.md">Español</a>] | [<a href="docs/README-FA.md">فارسی</a>] | [<a href="docs/README-FR.md">Français</a>] | [<a href="docs/README-DE.md">Deutsch</a>] | [<a href="docs/README-PL.md">Polski</a>] | [<a href="docs/README-ID.md">Indonesian</a>] | [<a href="docs/README-FI.md">Suomi</a>] | [<a href="docs/README-ML.md">മലയാളം</a>] | [<a href="docs/README-JP.md">日本語</a>] | [<a href="docs/README-NL.md">Nederlands</a>] | [<a href="docs/README-IT.md">Italiano</a>] | [<a href="docs/README-RU.md">Русский</a>] | [<a href="docs/README-PTBR.md">Português (Brasil)</a>] | [<a href="docs/README-EO.md">Esperanto</a>] | [<a href="docs/README-KR.md">한국어</a>] | [<a href="docs/README-AR.md">العربي</a>] | [<a href="docs/README-VN.md">Tiếng Việt</a>] | [<a href="docs/README-DA.md">Dansk</a>] | [<a href="docs/README-GR.md">Ελληνικά</a>] | [<a href="docs/README-TR.md">Türkçe</a>] | [<a href="docs/README-NO.md">Norsk</a>] | [<a href="docs/README-RO.md">Română</a>]<br>
   <b>We need your help to translate this README, <a href="https://github.com/rustdesk/rustdesk/tree/master/src/lang">RustDesk UI</a> and <a href="https://github.com/rustdesk/doc.rustdesk.com">RustDesk Doc</a> to your native language</b>
 </p>
+
+## IT Rapido Quick Help
+
+IT Rapido Quick Help is an open-source, receive-only support client for Windows 10/11 x64. Customers run one portable executable, share the displayed RustDesk ID and rotating one-time password with IT Rapido, and close the app to end access.
+
+- **License:** [GNU Affero General Public License v3.0](LICENCE)
+- **Corresponding source:** every published binary is built from its matching public release tag in this repository
+- **Upstream:** [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk), pinned to RustDesk 1.4.9 for the current product line
+- **Notices:** RustDesk copyright and third-party attribution are retained in [NOTICE.md](NOTICE.md)
+- **Releases:** [download the latest IT Rapido Quick Help build](https://github.com/doubletakeutils/it-rapido-quick-help/releases)
+
+The IT Rapido name and logo identify official IT Rapido builds; the software source remains available under AGPL-3.0.
+
+## Upstream RustDesk documentation
 
 > [!Caution]
 > **Misuse Disclaimer:** <br>
@@ -28,9 +44,9 @@ RustDesk welcomes contribution from everyone. See [CONTRIBUTING.md](docs/CONTRIB
 
 [**FAQ**](https://github.com/rustdesk/rustdesk/wiki/FAQ)
 
-[**BINARY DOWNLOAD**](https://github.com/rustdesk/rustdesk/releases)
+[**UPSTREAM RUSTDESK RELEASES**](https://github.com/rustdesk/rustdesk/releases)
 
-[**NIGHTLY BUILD**](https://github.com/rustdesk/rustdesk/releases/tag/nightly)
+[**UPSTREAM NIGHTLY BUILDS**](https://github.com/rustdesk/rustdesk/releases/tag/nightly)
 
 [<img src="https://f-droid.org/badge/get-it-on.png"
     alt="Get it on F-Droid"

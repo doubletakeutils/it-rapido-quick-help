@@ -3814,7 +3814,12 @@ class _LogoState extends State<_Logo> {
                   errorBuilder: (ctx, error, stackTrace) => Container(),
                 );
           return Container(
-            constraints: BoxConstraints(maxWidth: 300, maxHeight: 60),
+            constraints: const BoxConstraints(maxWidth: 240, maxHeight: 125),
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: image,
           ).marginOnly(left: 12, right: 12, top: 12);
         }
