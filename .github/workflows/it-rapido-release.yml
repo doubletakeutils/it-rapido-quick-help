@@ -15,7 +15,7 @@ env:
   LLVM_VERSION: "15.0.6"
   VCPKG_COMMIT_ID: "120deac3062162151622ca4860575a33844ba10b"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
-  RELEASE_VERSION: "1.0.0"
+  RELEASE_VERSION: "1.0.1"
 
 jobs:
   generate-bridge:
@@ -179,7 +179,7 @@ jobs:
           if ($info.CompanyName -ne 'IT Rapido') {
             throw "Unexpected company name: $($info.CompanyName)"
           }
-          if ($info.OriginalFilename -ne 'IT-Rapido-Quick-Help-1.0.0.exe') {
+          if ($info.OriginalFilename -ne "IT-Rapido-Quick-Help-$env:RELEASE_VERSION.exe") {
             throw "Unexpected original filename: $($info.OriginalFilename)"
           }
           Get-FileHash $artifact -Algorithm SHA256
